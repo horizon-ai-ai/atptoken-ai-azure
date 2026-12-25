@@ -8,9 +8,7 @@ Gemini REST 風格的 `generateContent` 與 `streamGenerateContent` 路由，在
 
 請用 `google-genai` SDK（Python 或 Node），不是已棄用的 `google-generativeai`。把 base URL 指到 `https://api.atptoken.ai`，`apiVersion` 設成 `"v1beta"`。
 
-> **apiVersion 要設成 v1beta**
->
-> 釘在 `apiVersion: "v1"` 的客戶端會去 `/v1/models` 拿模型清單。那是 OpenAI 的清單端點、回 OpenAI 格式，所以 Gemini SDK 會解析出 **0 個**模型，而且不會報錯。聊天呼叫不受影響：`/v1/models/{model}:generateContent` 和 `/v1beta/models/{model}:generateContent` 都是 Gemini 路由，兩條都能用。
+釘在 `apiVersion: "v1"` 的客戶端也能用：`/v1/models` 在 OpenAI 的 `data` 旁邊另附 Gemini 的 `models` 清單，`/v1/models/{model}:generateContent` 和 `/v1beta` 那條一樣是 Gemini 路由。
 
 ## 路由
 
@@ -140,7 +138,7 @@ data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"},
 data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
 ```
 
-每個 `data:` 事件都是一個完整的 `GenerateContentResponse` JSON 物件，不是 OpenAI 那種增量 delta。
+每個 `data:` 事件都是一個完整的 `GenerateContentResponse` JSON 物件，不是 OpenAI 那種增量 delta。完整的事件格式、工具呼叫與計費見 [Gemini SSE](https://atptoken.ai/zh-tw/docs/sse-gemini/)。
 
 `finishReason` 在最後一個區塊之前都是 `null`，最後一個區塊同時帶有 `usageMetadata`。沒有 `[DONE]` 行——連線關閉就代表串流結束。等 `data: [DONE]` 的程式在這裡會一直卡住。
 

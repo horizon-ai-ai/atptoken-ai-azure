@@ -2,7 +2,9 @@
 
 > Source: https://atptoken.ai/zh-tw/docs/sdk-google/
 
-直接用 Google GenAI SDK（`google-genai`：Python 是 `from google import genai`，Node 是 `@google/genai`），不改任何東西。舊的 `google-generativeai` 已棄用。把 base URL 設成 Gateway、`apiVersion` 設 `v1beta`，以 `x-goog-api-key`（SDK 預設）驗證，並呼叫在這個入口服務的模型。
+直接用 Google GenAI SDK（`google-genai`：Python 是 `from google import genai`，Node 是 `@google/genai`），不改任何東西。舊的 `google-generativeai` 已棄用。
+
+把 base URL 設成 Gateway、`apiVersion` 設 `v1beta`，以 `x-goog-api-key`（SDK 預設）驗證，並呼叫在這個入口服務的模型。
 
 ## 設定 client
 
@@ -33,14 +35,11 @@ print(r.text)
 
 `generateContent` 與 `streamGenerateContent` 路由在 `/v1` 與 `/v1beta` 底下皆可用。模型放在網址裡，不放在 body。這裡沒有 `stream` 欄位：要串流就改打 `:streamGenerateContent`。完整端點規格：[/v1/models/{model}:generateContent](https://atptoken.ai/zh-tw/docs/gemini/)。
 
-> **apiVersion 要維持 v1beta**
->
-> 釘在 `v1` 的客戶端會去 `/v1/models` 拿模型清單，那是 OpenAI 的端點、回 OpenAI 的格式，SDK 會解析出 0 個模型，而且不會報錯。聊天呼叫不受影響，受影響的只有清單。
-
 用 Gemini 上傳協定（`/upload/v1beta/files`）傳的檔案，這個入口的模型拿不到——引用它會回錯。圖片和音訊請改用 `inlineData` 直接內嵌。
 
 ## 下一步
 
 - [/v1/models/{model}:generateContent](https://atptoken.ai/zh-tw/docs/gemini/) — 這個端點的參數與回應格式。
 - [列出平台可用模型](https://atptoken.ai/zh-tw/docs/models/) — 取得要填進 `model` 的模型 ID。
+- [Gemini SSE](https://atptoken.ai/zh-tw/docs/sse-gemini/) — `:streamGenerateContent` 逐個 chunk 送回的內容。
 - [驗證方式](https://atptoken.ai/zh-tw/docs/auth/) — 金鑰可以放在哪些位置，包括 `x-goog-api-key`。

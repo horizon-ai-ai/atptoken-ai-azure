@@ -34,7 +34,7 @@ curl https://api.atptoken.ai/v1/project/models \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-It holds every model the project allows — chat, image, video, audio and embeddings — each with only its `id`, so it tells you *what* you may call, not *where*. Copy the id verbatim.
+It holds every model the project allows — chat, image, video, audio, embeddings, decision and prompt — each with only its `id`, so it tells you *what* you may call, not *where*. Copy the id verbatim.
 
 `GET /v1/models` is a different, narrower list. It is OpenAI's list endpoint, so it shows only the chat models served on `/v1/chat/completions` and `/v1/responses`. Most `claude-*` models are not on it (they use `/v1/messages`), Gemini models are on `/v1beta/models`, and media and embedding models appear on neither. Tools that read a model list automatically read this one, so their pickers show only OpenAI-format chat models.
 
@@ -109,7 +109,9 @@ providers:
 ATP_API_KEY=atp-...
 ```
 
-`discover_models` defaults to on, so `hermes model` reads the catalogue from `GET /v1/models` — you do not have to list models by hand. That list holds only OpenAI-format chat models, which is what `transport: chat_completions` can call. Set `transport: anthropic_messages` if you would rather speak the Anthropic format; most `claude-*` models won't appear in the discovered list, so take the id from `GET /v1/project/models` and set it by hand.
+`discover_models` defaults to on, so `hermes model` reads the catalogue from `GET /v1/models` — you do not have to list models by hand. That list holds only OpenAI-format chat models, which is what `transport: chat_completions` can call.
+
+Set `transport: anthropic_messages` if you would rather speak the Anthropic format; most `claude-*` models won't appear in the discovered list, so take the id from `GET /v1/project/models` and set it by hand.
 
 Two things to watch. Hermes still accepts an older `custom_providers:` list alongside the newer `providers:` map; keep only `providers:` or the model picker and the runtime can end up reading different entries. And `${VAR}` substitution fails silently — a typo in the variable name leaves the literal string in place with only a warning.
 

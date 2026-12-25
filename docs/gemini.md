@@ -8,9 +8,7 @@ Gemini REST-style `generateContent` and `streamGenerateContent` routes are suppo
 
 Use the `google-genai` SDK (Python or Node), not the deprecated `google-generativeai`. Point its base URL at `https://api.atptoken.ai` and set `apiVersion` to `"v1beta"`.
 
-> **Set apiVersion to v1beta**
->
-> A client pinned to `apiVersion: "v1"` asks for its model list at `/v1/models`. That is OpenAI's list endpoint and answers in OpenAI's shape, so the Gemini SDK parses **zero** models — without an error. Chat calls are not affected: `/v1/models/{model}:generateContent` and `/v1beta/models/{model}:generateContent` are both Gemini routes and both work.
+A client pinned to `apiVersion: "v1"` works too: `/v1/models` carries the Gemini `models` list next to OpenAI's `data`, and `/v1/models/{model}:generateContent` is a Gemini route like the `/v1beta` one.
 
 ## Routes
 
@@ -140,7 +138,7 @@ data: {"candidates":[{"content":{"parts":[{"text":", friend!"}],"role":"model"},
 data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP","index":0}],"usageMetadata":{"candidatesTokenCount":5,"promptTokenCount":31,"totalTokenCount":36}}
 ```
 
-Each `data:` event is a complete `GenerateContentResponse` JSON object, not an OpenAI-style delta.
+Each `data:` event is a complete `GenerateContentResponse` JSON object, not an OpenAI-style delta. The full event shape, tool calls and billing are on [Gemini SSE](https://atptoken.ai/docs/sse-gemini/).
 
 `finishReason` is `null` until the last chunk, which also carries `usageMetadata`. There is no `[DONE]` line — the stream ends when the connection closes. Code that waits for `data: [DONE]` will hang here.
 

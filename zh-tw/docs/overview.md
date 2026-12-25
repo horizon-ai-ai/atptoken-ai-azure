@@ -9,7 +9,7 @@ ATP 是一個統一 API，讓你透過單一端點存取多種 AI 模型，同�
 - [API 參考](https://atptoken.ai/zh-tw/docs/chat/)
   端點、參數、回應與錯誤碼。
 - [SDK 與 coding agent](https://atptoken.ai/zh-tw/docs/agents/)
-  把 OpenAI、Anthropic、Google SDK，或 Claude Code、Codex 指向 Gateway，或加上 ATP 的 MCP 伺服器（https://mcp.atptoken.ai/mcp）。
+  把 OpenAI、Anthropic、Google SDK，或 Claude Code、Codex 指向 Gateway，或加上 ATP 的 MCP 伺服器（<https://mcp.atptoken.ai/mcp>）。
 - [使用主控台](https://atptoken.ai/zh-tw/docs/console-setup/)
   設定組織、專案與金鑰，再追蹤用量與帳單。
 
@@ -30,7 +30,7 @@ curl https://api.atptoken.ai/v1/chat/completions \
 
 ## 你會得到什麼
 
-- **一個端點、多種模型。** `GET /v1/project/models` 會列出你的專案（project）允許的全部模型，文字、媒體、向量都在裡面。見 [模型查詢](https://atptoken.ai/zh-tw/docs/models/)。
+- **一個端點、多種模型。** `GET /v1/project/models` 會列出你的專案（project）允許的全部模型，文字、媒體、向量、決策、提示詞模型都在裡面。見 [模型查詢](https://atptoken.ai/zh-tw/docs/models/)。
 - **三種 wire format（請求格式）。** 官方 OpenAI、Anthropic、Google GenAI SDK 原樣可用——只換 base URL。每個模型只走其中一個入口；打錯入口會回 `422`，訊息會指名正確的入口。
 - **自動備援（fallback）。** 每個模型由一個供應商池服務，某個供應商降級時同一個模型 ID 仍能運作。見 [供應商路由與備援](https://atptoken.ai/zh-tw/docs/provider-routing/)。
 - **單一帳單。** 跨所有模型與供應商的用量都以點數計量。見 [點數如何運作](https://atptoken.ai/zh-tw/docs/credits/)。
@@ -41,7 +41,7 @@ curl https://api.atptoken.ai/v1/chat/completions \
 |---|---|
 | API | 完整控制、任何語言、零相依 |
 | SDK | 用你既有的 OpenAI / Anthropic / Google SDK，型別安全 |
-| Coding agent | Claude Code、Codex 等支援上述格式的開發代理工具 |
+| Coding agent | Claude Code、Codex 等支援上述格式的開發 Agent 工具 |
 
 ## AI 成本與閘道相關文章
 

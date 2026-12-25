@@ -16,7 +16,7 @@ ATP Token 網頁主控台看得到的資料，都有對應的 REST API：`https:
 
 `POST /api/users/login` 的 body 必須帶人機驗證的答案，而只有瀏覽器產生得出來。主控台 API 沒有 API 金鑰、沒有服務帳號，也沒有給機器登入的端點：這幾頁上的每一個呼叫，用的都是某個真人在 [atptoken.ai](https://atptoken.ai) 登入後拿到的 session token。
 
-這是一個決定，不是還沒做完的功能。登入頁正是腳本猜密碼會打的地方，而原本唯一的防線——單一帳號的失敗次數上限——罰錯了人：腳本換下一個帳號繼續猜，被鎖在外面的卻是真正的持有人。人機驗證在第一個請求就擋下整輪，所以它對每一次登入都生效，沒有門檻可以跨過，也沒有例外可以申請。
+這是一個決定，不是還沒做完的功能。登入頁正是腳本猜密碼會打的地方，而原本唯一的防線——單一帳號的失敗次數上限——罰錯了人：腳本換下一個帳號繼續猜，被鎖在外面的卻是真正的持有人。人機驗證在第一個請求就擋下整輪，所以它對每一次密碼登入都生效，沒有門檻可以跨過，也沒有例外可以申請。登入頁的 Google、GitHub 按鈕不經過這道驗證，因為那條路上沒有密碼可以猜；第一次把 Google 或 GitHub 連結到帳號時則要驗證。
 
 在瀏覽器登入之後，主控台把那個 session token 放在 `localStorage` 的 `atp_token`——它就是以下範例裡的 `$TOKEN`。這是 Bearer token，效期約 **2 小時**，`POST /api/users/logout` 可以提前結束它。
 
@@ -56,7 +56,7 @@ curl -sS "https://admin.atptoken.ai/api/projects?workspace=<workspace_id>" -H "A
 
 - [用量與餘額](https://atptoken.ai/zh-tw/docs/console-api-usage/)——即時餘額、每月用量、各金鑰用量、趨勢、錢包
 - [帳務與儲值](https://atptoken.ai/zh-tw/docs/console-api-billing/)——計費活動、儲值紀錄、結帳連結、點數調整歷史
-- [模型目錄](https://atptoken.ai/zh-tw/docs/console-api-models/)——各模態平台級模型清單（chat／image／video／audio／embedding）
+- [模型目錄](https://atptoken.ai/zh-tw/docs/console-api-models/)——各模態平台級模型清單（chat／image／video／audio／embedding／decision／prompt）
 - [資源與成員](https://atptoken.ai/zh-tw/docs/console-api-resources/)——組織、工作區、專案、成員、我的帳號
 - [請求紀錄](https://atptoken.ai/zh-tw/docs/console-api-logs/)——逐請求觀測紀錄（保留 7 天）
 

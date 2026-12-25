@@ -36,7 +36,7 @@ curl https://api.atptoken.ai/v1/project/models \
   -H "Authorization: Bearer $ATP_API_KEY"
 ```
 
-這份清單包含專案允許的所有模型——文字、圖像、影片、語音、向量都在裡面——每筆只有 `id`，所以它告訴你「能用什麼」，不告訴你「打哪個入口」。id 請原樣抄過去。
+這份清單包含專案允許的所有模型——文字、圖像、影片、語音、向量、決策、提示詞都在裡面——每筆只有 `id`，所以它告訴你「能用什麼」，不告訴你「打哪個入口」。id 請原樣抄過去。
 
 `GET /v1/models` 是另一份、比較窄的清單。它是 OpenAI 自己的清單端點，只列 `/v1/chat/completions` 與 `/v1/responses` 收的 chat 模型。多數 `claude-*` 不在上面（它們走 `/v1/messages`），Gemini 的在 `/v1beta/models`，媒體與向量模型兩份都沒有。會自動讀模型清單的工具讀的就是這一份，所以它們的選單只會出現 OpenAI 格式的 chat 模型。
 
@@ -111,7 +111,9 @@ providers:
 ATP_API_KEY=atp-...
 ```
 
-`discover_models` 預設開啟，所以 `hermes model` 會直接從 `GET /v1/models` 讀型錄，不用自己列模型。這份清單只有 OpenAI 格式的 chat 模型，也就是 `transport: chat_completions` 能呼叫的那些。想改走 Anthropic 格式就把 `transport` 換成 `anthropic_messages`；多數 `claude-*` 不會出現在自動讀到的清單裡，請從 `GET /v1/project/models` 找 id、手動填。
+`discover_models` 預設開啟，所以 `hermes model` 會直接從 `GET /v1/models` 讀型錄，不用自己列模型。這份清單只有 OpenAI 格式的 chat 模型，也就是 `transport: chat_completions` 能呼叫的那些。想改走 Anthropic 格式就把 `transport` 換成 `anthropic_messages`；
+
+多數 `claude-*` 不會出現在自動讀到的清單裡，請從 `GET /v1/project/models` 找 id、手動填。
 
 有兩件事要留意。Hermes 同時還接受舊版的 `custom_providers:` 清單，跟新的 `providers:` 並存時，模型選單與實際執行可能讀到不同來源——只留 `providers:` 就好。另外 `${VAR}` 代換失敗不會報錯，變數名打錯只會留下原字串加一則警告，很難查。
 

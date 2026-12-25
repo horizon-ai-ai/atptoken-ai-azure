@@ -1,16 +1,16 @@
-# Media models (preview)
+# Media models
 
 > Source: https://atptoken.ai/docs/media/
 
-Beyond text, the catalog includes **image, video, audio (text-to-speech) and embedding** models. They share the same account, credits and project scoping as text models, but each modality bills on its own meter instead of input + output tokens. Models and list prices are on the [pricing page](https://atptoken.ai/pricing/).
+Beyond text, the catalog includes **image, video, audio (text-to-speech), embedding, decision (TypeSafe) and prompt** models. They share the same account, credits and project scoping as text models, but each modality bills on its own meter instead of input + output tokens. Models and prices are on the [pricing page](https://atptoken.ai/pricing/).
 
 > **Preview status**
 >
-> Media generation is rolling out in preview. Models marked **Preview** on the pricing page are live in testing but their list prices are not yet published. If your team wants early access at scale, [tell us about your use case](https://atptoken.ai/enterprise-plan/).
+> Media generation is rolling out in preview. Models marked **Preview** on the pricing page are live and billed at the prices shown there, but they may still change as they roll out. If your team wants early access at scale, [tell us about your use case](https://atptoken.ai/enterprise-plan/).
 
 ## Check which models you can use
 
-Call `GET https://api.atptoken.ai/v1/project/models` with your key. It is the project's complete list: text, image, video, audio and embedding models together. `GET /v1/models` lists only OpenAI-dialect chat models; media models are not on it. A model missing from a list is not necessarily unusable; without permission, create returns `403` and nothing is billed.
+Call `GET https://api.atptoken.ai/v1/project/models` with your key. It is the project's complete list: text, image, video, audio, embedding, decision and prompt models together. `GET /v1/models` lists only OpenAI-dialect chat models; media models are not on it. A model missing from a list is not necessarily unusable; without permission, create returns `403` and nothing is billed.
 
 ## Image, video and audio are all asynchronous
 
@@ -40,7 +40,7 @@ cost = video_tokens × per-1M rate for the resolution tier
 
 `in_dur` is the input video length in seconds, `out_dur` the output length, and `W × H` the output size. When a model reports its own usage, that figure is used.
 
-Per-second quick reference at list rates (16:9, no video input):
+Per-second quick reference at current prices (16:9, no video input):
 
 | Resolution | Approx. price / second |
 | --- | --- |
@@ -62,11 +62,19 @@ For Seedance parameters and examples, see [Seedance](https://atptoken.ai/docs/se
 
 ## Image
 
-Text-to-image is an asynchronous task too: create it, poll, and read the result from `data[].url`. List pricing will be published at launch; the model appears on the pricing page as **Preview** until then.
+Text-to-image is an asynchronous task too: create it, poll, and read the result from `data[].url`. It bills **per image**, by size tier (1K, 2K, 4K); some models bill on tokens instead. Prices are on the [pricing page](https://atptoken.ai/pricing/), and you can estimate a request in the [billing calculator](https://atptoken.ai/docs/pricing-model/).
 
 ## Audio (text-to-speech)
 
-TTS is an asynchronous task; the result is in `audio_url`. It bills **per character** of input text rather than per token. List pricing will be published at launch.
+TTS is an asynchronous task; the result is in `audio_url`. It bills **per character** of input text rather than per token. Prices are on the [pricing page](https://atptoken.ai/pricing/), and you can estimate a request in the [billing calculator](https://atptoken.ai/docs/pricing-model/).
+
+## Decision (TypeSafe)
+
+Decision is a single synchronous call (`POST /typesafe/v1/systemone`): you send typed questions about a piece of text and get answers with probabilities. It bills on **input tokens only** — there is no output meter. Request shape and models are on [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/); the official SDK is on [TypeSafe SDK](https://atptoken.ai/docs/sdk-typesafe/).
+
+## Prompt generation
+
+Prompt generation turns a short scene description into a prompt you can feed to an image or video model. It is an asynchronous task like the media surfaces above: create it at `/omni/media/v1/prompts/generations/tasks` (task id `prm_…`), poll, and read the text from `generated_prompt`. It bills **one call per delivered task**; failed tasks are not billed. Examples: `zimage-1.0-pro-prompt`, `berry-0.2-pro-prompt`. See [Prompt generation](https://atptoken.ai/docs/prompt/).
 
 ## Embeddings
 
@@ -78,3 +86,5 @@ Embeddings are a single synchronous call (`POST /v1/embeddings`) and bill on **i
 - [Video generation](https://atptoken.ai/docs/media-video/) — Create a video task and poll for the result.
 - [Image generation](https://atptoken.ai/docs/media-image/) — Generate images from a prompt.
 - [Speech generation (TTS)](https://atptoken.ai/docs/media-audio/) — Turn text into speech.
+- [/typesafe/v1/systemone](https://atptoken.ai/docs/decision/) — Typed questions with probabilities.
+- [Prompt generation](https://atptoken.ai/docs/prompt/) — Turn a scene description into a generation prompt.

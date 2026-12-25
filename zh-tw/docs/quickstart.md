@@ -6,7 +6,7 @@
 
 > **開始前需要**
 >
-> - ATP Token 帳號：[免費註冊](https://atptoken.ai/zh-tw/signup/)
+> - ATP Token 帳號：用工作信箱[免費建立](https://atptoken.ai/zh-tw/signup/)，之後用 Google 或 GitHub 登入
 > - 至少 USD 5 的點數（500 點）。沒有點數時請求會回 `402`。
 > - 已安裝 Python 或 Node.js，或只用終端機的 curl。
 
@@ -17,7 +17,7 @@
 
 ## 1. 建立帳號並儲值
 
-登入[主控台](https://atptoken.ai/zh-tw/console/)。第一次登入會請你替組織命名。接著到「帳單」按「儲值」，最低 USD 5（500 點），點數不會過期。
+登入[主控台](https://atptoken.ai/zh-tw/console/)，第一次登入時依提示連結 Google 或 GitHub。帳號建立時就附有個人組織。接著到「帳單」按「儲值」，最低 USD 5（500 點），點數不會過期。
 如果你用的是團隊組織，儲值會先進入你的個人錢包，請再到「資源」把點數撥給要使用的工作區。詳見 [儲值與錢包](https://atptoken.ai/zh-tw/docs/topup/)。
 
 ## 2. 建立 API 金鑰
@@ -69,7 +69,7 @@ for (const m of models.data) console.log(m.id);
 
 `GET /v1/models` 是 OpenAI 自己的清單端點，所以只列 `/v1/chat/completions` 與 `/v1/responses` 收的 chat 模型——剛好就是下一步能呼叫的。從這份清單挑一個模型 ID。
 
-它不是專案的完整清單：多數 `claude-*` 走 `/v1/messages`，Gemini 在 `/v1beta/models`，媒體與向量模型也不在裡面。要看專案允許的全部模型，用同一把金鑰打 `GET /v1/project/models`。兩份都是空的，才表示專案還沒開通模型：到主控台的「資源」替專案加上模型。
+它不是專案的完整清單：多數 `claude-*` 走 `/v1/messages`，Gemini 在 `/v1beta/models`，媒體、向量、決策與提示詞模型也不在裡面。要看專案允許的全部模型，用同一把金鑰打 `GET /v1/project/models`。兩份都是空的，才表示專案還沒開通模型：到主控台的「資源」替專案加上模型。
 
 ## 5. 送出第一個請求
 
