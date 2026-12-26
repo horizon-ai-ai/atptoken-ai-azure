@@ -167,6 +167,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | `wan3.0-stand480p-sr`、`wan3.0-prime480p-sr` 與各自的 720p／1080p 版本 | 文生影片，先以 id 裡的解析度生成再超分 | 更高的檔位，最高 4K |
 | `happywan1.0`、`happywan1.0-prime` 及各自的 `-480p-sr`／`-720p-sr`／`-1080p-sr` | 參考影片生影片 | 同上 |
 | `hh-1.1-i2v`、`wan2.5-i2v-preview`、`wan2.6-i2v-flash`、`wan2.7-i2v` | 圖生影片（`image`） | 各模型見[價格頁](https://atptoken.ai/zh-tw/pricing/) |
+| `wan2.7-r2v` | 參考影片生影片（影片放 `media`，type `reference_video`） | 720P／1080P；參考影片的秒數也計費 |
 | `w2.2_vivid`、`w2.2_i2v_lora`、`w2.7_vivid` | 圖生影片（`image`） | 480p／720p；2.7 為 720p／1080p |
 | `wan2.7-videoedit` | 影片編輯 | `720P`、`1080P` |
 
@@ -188,6 +189,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | --- | --- | --- |
 | `prompt` | 字串 | 必填 |
 | `image` | 公開的 HTTPS 圖片 URL | 圖生影片 id 的首幀；沒帶時任務會失敗並回 `key 'image' is required` |
+| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | `wan2.7-r2v` 的參考影片；平放 `video` 或 `reference_video` 鍵會被拒絕，回 `… is not supported by this model`。參考影片的秒數會併入計費秒數 |
 | `resolution` | 480P、720P、1080P、2K、4K | 指**輸出**檔位：`-sr` 的 id 填超分後的尺寸，價格也看它。大小寫跟著模型：Wan 3.0 各 id 收大寫（480P）；`w2.2_vivid` 收小寫（480p），寫錯會在輪詢時失敗並回 `'resolution' is not one of [720p, 480p]` |
 | `duration` | 整數秒 | 各模型允許的值不同；不支援的值在建立時就被拒絕，回 `duration has an unsupported value for this model` |
 
