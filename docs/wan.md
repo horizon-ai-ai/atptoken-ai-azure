@@ -163,19 +163,19 @@ A second group of Wan-family ids takes its fields inside `input.payload` instead
 
 | Ids | Mode | Output |
 | --- | --- | --- |
-| `wan3.0-stand`, `wan3.0-prime` | text-to-video | `480P`, `720P`, `1080P` |
-| `wan3.0-stand480p-sr`, `wan3.0-prime480p-sr` and their 720p / 1080p variants | text-to-video, rendered at the tier in the id and upscaled | the next tiers up, to 4K |
-| `happywan1.0`, `happywan1.0-prime` and their `-480p-sr` / `-720p-sr` / `-1080p-sr` variants | reference video to video | as above |
-| `hh-1.1-i2v`, `wan2.5-i2v-preview`, `wan2.6-i2v-flash`, `wan2.7-i2v` | image-to-video (first frame in `image`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
-| `wan2.7-r2v` | reference-video-to-video (clip in `media` as `reference_video`) | 720P / 1080P; the reference clip's seconds are billed too |
+| `wan-3-0-stand`, `wan-3-0-prime` | text-to-video | `480P`, `720P`, `1080P` |
+| `wan-3-0-stand-480p-sr`, `wan-3-0-prime-480p-sr` and their 720p / 1080p variants | text-to-video, rendered at the tier in the id and upscaled | the next tiers up, to 4K |
+| `happywan-1.0`, `happywan-1.0-prime` and their `-480p-sr` / `-720p-sr` / `-1080p-sr` variants | reference video to video | as above |
+| `wan-2-5-i2v-preview`, `wan-2-6-i2v-flash` | image-to-video (first frame in `image`) | see each model on the [pricing page](https://atptoken.ai/pricing/) |
+| `wan-2-7-r2v` | reference-video-to-video (clip in `media` as `reference_video`) | 720P / 1080P; the reference clip's seconds are billed too |
 | `w2.2_vivid`, `w2.2_i2v_lora`, `w2.7_vivid` | image-to-video (first frame in `image`) | 480p / 720p, or 720p / 1080p for 2.7 |
-| `wan2.7-videoedit` | video edit | `720P`, `1080P` |
+| `wan-2-7-video-edit` | video edit | `720P`, `1080P` |
 
 ```
 curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
   -H "Authorization: Bearer atp-..." -H "Content-Type: application/json" \
   -d '{
-    "model": "wan3.0-stand",
+    "model": "wan-3-0-stand",
     "input": { "payload": {
       "prompt": "a paper boat drifting on still water",
       "resolution": "480P",
@@ -189,7 +189,7 @@ curl https://api.atptoken.ai/omni/media/v1/contents/generations/tasks \
 | --- | --- | --- |
 | `prompt` | string | required |
 | `image` | public HTTPS image URL | first frame for the image-to-video ids; the task fails with `key 'image' is required` when it is missing |
-| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | the reference clip for `wan2.7-r2v`; a flat `video` or `reference_video` key is refused with `… is not supported by this model`. The clip's seconds are added to the billed seconds |
+| `media` | `[{ "type": "reference_video", "url": "https://…mp4" }]` | the reference clip for `wan-2-7-r2v`; a flat `video` or `reference_video` key is refused with `… is not supported by this model`. The clip's seconds are added to the billed seconds |
 | `resolution` | 480P, 720P, 1080P, 2K, 4K | the **output** tier: on the `-sr` ids this is the upscaled size, and it sets the price. The letter case follows the model: the Wan 3.0 ids take uppercase (480P); `w2.2_vivid` takes lowercase (480p) and fails on poll with `'resolution' is not one of [720p, 480p]` otherwise |
 | `duration` | whole seconds | the allowed values differ by model; an unsupported value is refused at create with `duration has an unsupported value for this model` |
 
