@@ -188,6 +188,7 @@ Every documentation page is also served as plain Markdown: append `.md` to the p
 ## Changelog
 Dated updates to models, API behavior, docs and console, newest first. Full list: [Changelog](https://atptoken.ai/changelog/)
 
+- [2026-12-26 · Sign in with Google or GitHub now creates your account](https://atptoken.ai/docs/auth/)
 - [2026-12-17 · Prompt generation models are now supported](https://atptoken.ai/docs/prompt/)
 - [2026-12-17 · Prompt studio in the console](https://atptoken.ai/console/studio/prompt/)
 - [2026-12-17 · Prompt generation page](https://atptoken.ai/docs/prompt/)
@@ -197,7 +198,6 @@ Dated updates to models, API behavior, docs and console, newest first. Full list
 - 2026-11-05 · Task history in Studio
 - [2026-11-01 · Look up the docs from your AI tool (MCP)](https://atptoken.ai/docs/mcp/)
 - [2026-08-23 · Automatic top-up](https://atptoken.ai/console/billing/)
-- [2026-08-10 · Console API reference](https://atptoken.ai/docs/console-api/)
 
 ## Articles
 Long-form pieces on AI cost governance, key management, and gateway architecture.
