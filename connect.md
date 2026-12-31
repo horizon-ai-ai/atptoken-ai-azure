@@ -38,11 +38,11 @@ programmer. Do the steps yourself; ask the person only for what is marked
 
 ## The three values
 
-| Value | Claude Code | Codex and OpenAI-compatible tools |
-|---|---|---|
-| Base URL | `https://api.atptoken.ai` (no `/v1`) | `https://api.atptoken.ai/v1` |
-| API key | an `atp-…` project key | the same key |
-| Model | an id from `GET /v1/project/models` | an id from `GET /v1/models` |
+| Value | Claude Code | Codex and OpenAI-compatible tools | Antigravity CLI |
+|---|---|---|---|
+| Base URL | `https://api.atptoken.ai` (no `/v1`) | `https://api.atptoken.ai/v1` | `https://api.atptoken.ai` (no `/v1beta`) |
+| API key | an `atp-…` project key | the same key | the same key |
+| Model | an id from `GET /v1/project/models` | an id from `GET /v1/models` | an id from `GET /v1beta/models` |
 
 ## 1. Get the key
 
@@ -61,7 +61,8 @@ step 3d to run themselves with their key in it, ask them to open a new
 terminal and start you again, and continue once `ATP_API_KEY` is set.
 
 Treat the key like a password. Do not repeat it back, write it into project
-files, or commit it. It belongs only in the user-level config named below.
+files, or commit it. It belongs only in the user-level config named below. If the key leaks, tell
+the person to follow https://atptoken.ai/docs/console-keys.md.
 
 ## 2. List the model ids
 
@@ -72,12 +73,12 @@ curl -s https://api.atptoken.ai/v1/project/models -H "Authorization: Bearer $ATP
 This lists everything the key's project allows: chat, image, video and speech
 models. Use ids from this reply exactly; never guess a model id. A `200` proves
 the key works; a `401` means it is wrong or revoked: go back to step 1. A
-request to a model the project does not allow returns `403` (**Person:** they
+request to a model the project has not enabled returns `403` (**Person:** they
 enable it at https://atptoken.ai/console/workspaces).
 
 `GET /v1/models` is a narrower list: only the OpenAI-format chat models
 (`/v1/chat/completions`, `/v1/responses`). Codex and the tools in 3c can call
-only those, so pick their model from it. Most `claude-*` models are not on it,
+only those, so pick their model from it. `claude-*` models are not on it,
 because Claude Code calls them on `/v1/messages`; for Claude Code, pick from
 `GET /v1/project/models`.
 
@@ -92,6 +93,8 @@ Path B goes to **3m** (and **3d** when it uses a key). For path A:
 
 - Claude Code (you can run the `claude` command): **3a**.
 - Codex (CLI, IDE extension or desktop app; settings in `~/.codex/config.toml`): **3b**.
+- Antigravity CLI (you can run the `agy` command; settings in
+  `~/.gemini/antigravity-cli/settings.json`): **3g**.
 - Anything else: **3c**.
 
 Keep the person's unrelated settings. Edit only the keys named here.
@@ -137,8 +140,8 @@ wire_api = "responses"
 
 Codex reads the key from `ATP_API_KEY`. If it is not already set, do 3d.
 
-Current Codex accepts only `wire_api = "responses"`. Older ATP pages showed
-`wire_api = "chat"`; Codex now refuses it, so do not use it.
+Codex accepts only `wire_api = "responses"`. If the file has `wire_api = "chat"`,
+replace it.
 
 **Person:** ask them to open a new terminal, start `codex` again and send any
 short message. If Codex reports `404` or an error about the Responses API,
@@ -160,12 +163,41 @@ person's shell startup file (`~/.zshrc` on macOS, `~/.bashrc` on most Linux),
 or on Windows run `setx ATP_API_KEY "KEY"`. New terminals and new sessions of
 you pick it up; for this session, use the key directly.
 
+### 3g. Antigravity CLI
+
+Merge this into `~/.gemini/antigravity-cli/settings.json` (create it if
+missing). Put an id from `GET https://api.atptoken.ai/v1beta/models` in place
+of `MODEL`:
+
+```json
+{
+  "modelProvider": "gemini",
+  "customModelsConfig": {
+    "customModels": {
+      "atp": { "modelName": "MODEL", "label": "ATP" }
+    }
+  }
+}
+```
+
+Add these to the person's shell startup file, as in 3d, with the key in place
+of `KEY`:
+
+```sh
+export GEMINI_API_KEY="KEY"
+export GOOGLE_GEMINI_BASE_URL="https://api.atptoken.ai"
+```
+
+**Person:** ask them to open a new terminal, start `agy --model ATP` and send
+any short message.
+
 ### 3m. Add the ATP MCP server
 
 No key is needed for this.
 
 - Claude Code: `claude mcp add --transport http --scope user atptoken-api-docs https://mcp.atptoken.ai/mcp`
 - Codex: `codex mcp add atptoken-api-docs --url https://mcp.atptoken.ai/mcp`
+- Antigravity CLI: `agy mcp add atptoken-api-docs https://mcp.atptoken.ai/mcp`
 - Claude app (web, desktop), ChatGPT, Cursor, Cline, Gemini CLI and other
   tools: follow your tool's section in https://atptoken.ai/docs/mcp.md. In
   short, add the remote (Streamable HTTP) MCP URL `https://mcp.atptoken.ai/mcp`.
@@ -192,8 +224,9 @@ the project's credits.
 
 If a request fails, read the status: `401` wrong key, `402` the project is out
 of credits (**Person:** top up at https://atptoken.ai/console/billing), `403`
-the model is not enabled for this project. More in
-https://atptoken.ai/docs/errors.md.
+the model is not enabled for this project. A `403` with an HTML page instead of
+JSON means the base URL is wrong: check it against the table of three values
+above. More in https://atptoken.ai/docs/errors.md.
 
 ## 5. Optional: install the ATP skills
 
