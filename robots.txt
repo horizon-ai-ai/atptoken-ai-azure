@@ -31,6 +31,7 @@ Disallow: /signup/
 Disallow: /forgot/
 Disallow: /reset/
 Disallow: /reset-password/
+Disallow: /verify-email/
 Disallow: /onboarding/
 Disallow: /invitations/
 Disallow: /impersonate/
@@ -62,6 +63,7 @@ Disallow: /signup/
 Disallow: /forgot/
 Disallow: /reset/
 Disallow: /reset-password/
+Disallow: /verify-email/
 Disallow: /onboarding/
 Disallow: /invitations/
 Disallow: /impersonate/
@@ -81,6 +83,7 @@ Disallow: /signup/
 Disallow: /forgot/
 Disallow: /reset/
 Disallow: /reset-password/
+Disallow: /verify-email/
 Disallow: /onboarding/
 Disallow: /invitations/
 Disallow: /impersonate/
@@ -95,6 +98,7 @@ Disallow: /signup/
 Disallow: /forgot/
 Disallow: /reset/
 Disallow: /reset-password/
+Disallow: /verify-email/
 Disallow: /onboarding/
 Disallow: /invitations/
 Disallow: /impersonate/
